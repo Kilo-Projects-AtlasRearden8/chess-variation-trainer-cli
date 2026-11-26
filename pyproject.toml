@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chess-variation-trainer"
+version = "0.1.0"
+description = "Local-first CLI that drills chess opening variations from PGN files, tracking correct moves and repetition."
+requires-python = ">=3.8"
+dependencies = ["python-chess>=1.0"]
+
+[project.scripts]
+chess-variation-trainer = "chess_trainer.cli:main"
+
+[tool.setuptools]
+packages = ["chess_trainer"]
