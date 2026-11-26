@@ -72,8 +72,10 @@ class DrillSession:
                 return
             if text.lower() in ("h", "hint"):
                 print(f"Hint: {record['san']}")
-                self.record_miss(record)
-                if record["attempts"] < MAX_ATTEMPTS:
+                self.incorrect += 1
+                record["incorrect"] += 1
+                # Hints never lock a move out; always give another chance.
+                if not self.mastered(record):
                     pending.append(index)
                 continue
             ok, san = validate_san(board, text, expected)
